@@ -86,6 +86,10 @@ const server = new ApolloServer({
 // Ensure we wait for our server to start
 await server.start();
 
+app.get('/health', (_req, res) => {
+  res.status(200).json({ status: 'ok' });
+});
+
 // Set up our Express middleware to handle CORS, body parsing,
 // and our expressMiddleware function.
 app.use(
